@@ -1,0 +1,16 @@
+{
+  "name": "supertest-app",
+  "version": "1.0.0",
+  "description": "App interactiva de preguntas tipo test",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "init-db": "node init-db.js",
+    "add-preguntas": "node add-preguntas.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6",
+    "cors": "^2.8.5"
+  }
+}

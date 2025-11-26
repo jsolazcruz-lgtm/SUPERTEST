@@ -1,0 +1,398 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #1a0a2e 0%, #2d1b4e 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  background: #1a0a2e;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  max-width: 800px;
+  width: 100%;
+  padding: 40px;
+  border: 1px solid #3d2a5e;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.logo {
+  max-width: 200px;
+  width: 100%;
+  height: auto;
+  margin-bottom: 20px;
+}
+
+h1 {
+  color: #a0ff00;
+  font-size: 2.5em;
+  margin-bottom: 15px;
+}
+
+.theme-selector {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  justify-content: center;
+  margin: 20px 0;
+  padding: 15px;
+  background: #2d1b4e;
+  border-radius: 10px;
+  border: 1px solid #3d2a5e;
+}
+
+.theme-selector label {
+  color: #a0ff00;
+  font-weight: 600;
+  font-size: 1.1em;
+}
+
+.theme-selector select {
+  padding: 10px 15px;
+  border: 2px solid #3d2a5e;
+  border-radius: 8px;
+  background: #1a0a2e;
+  color: #ffffff;
+  font-size: 1em;
+  cursor: pointer;
+  min-width: 200px;
+}
+
+.theme-selector select:focus {
+  outline: none;
+  border-color: #a0ff00;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  font-size: 1.1em;
+  color: #a0ff00;
+  font-weight: 600;
+}
+
+.question-card {
+  background: #2d1b4e;
+  padding: 30px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  border: 1px solid #3d2a5e;
+}
+
+#question-text {
+  color: #ffffff;
+  font-size: 1.5em;
+  margin-bottom: 25px;
+  line-height: 1.4;
+}
+
+.options {
+  display: grid;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.option {
+  background: #1a0a2e;
+  border: 2px solid #3d2a5e;
+  padding: 15px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1.1em;
+  color: #ffffff;
+}
+
+.option:hover {
+  border-color: #a0ff00;
+  transform: translateX(5px);
+  background: #2d1b4e;
+}
+
+.option.selected {
+  border-color: #a0ff00;
+  background: #2d1b4e;
+}
+
+.option.correct {
+  border-color: #a0ff00;
+  background: #1a3e1a;
+}
+
+.option.incorrect {
+  border-color: #ff0055;
+  background: #3e1a2a;
+}
+
+.option.disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.explanation {
+  background: #2d1b4e;
+  border-left: 4px solid #a0ff00;
+  padding: 15px;
+  border-radius: 5px;
+  margin-top: 20px;
+  border: 1px solid #3d2a5e;
+}
+
+.explanation h3 {
+  color: #a0ff00;
+  margin-bottom: 10px;
+}
+
+.explanation p {
+  color: #cccccc;
+  line-height: 1.6;
+}
+
+.buttons {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.btn {
+  padding: 12px 30px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: #a0ff00;
+  color: #000000;
+}
+
+.btn-primary:hover {
+  background: #8ee000;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(160, 255, 0, 0.4);
+}
+
+.btn-secondary {
+  background: #3d2a5e;
+  color: #a0ff00;
+  border: 2px solid #a0ff00;
+}
+
+.btn-secondary:hover {
+  background: #a0ff00;
+  color: #000000;
+}
+
+.results {
+  text-align: center;
+  padding: 40px;
+}
+
+.results h2 {
+  color: #a0ff00;
+  font-size: 2.5em;
+  margin-bottom: 20px;
+}
+
+.final-score {
+  font-size: 2em;
+  color: #ffffff;
+  margin: 20px 0;
+  font-weight: bold;
+}
+
+.percentage {
+  font-size: 1.5em;
+  color: #a0ff00;
+  margin-bottom: 30px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+footer {
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #1a0a2e;
+  padding: 30px;
+  border-radius: 15px;
+  max-width: 600px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  border: 1px solid #3d2a5e;
+}
+
+.modal-content h2 {
+  color: #a0ff00;
+}
+
+.close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 2em;
+  cursor: pointer;
+  color: #a0ff00;
+}
+
+.close:hover {
+  color: #8ee000;
+}
+
+#add-question-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+#add-question-form input,
+#add-question-form select,
+#add-question-form textarea {
+  padding: 12px;
+  border: 2px solid #3d2a5e;
+  border-radius: 8px;
+  font-size: 1em;
+  font-family: inherit;
+  background: #2d1b4e;
+  color: #ffffff;
+}
+
+#add-question-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+#add-question-form input:focus,
+#add-question-form select:focus,
+#add-question-form textarea:focus {
+  outline: none;
+  border-color: #a0ff00;
+}
+
+/* Login Page */
+.login-container {
+  background: #1a0a2e;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  max-width: 400px;
+  width: 100%;
+  padding: 40px;
+  border: 1px solid #3d2a5e;
+  text-align: center;
+}
+
+.login-logo {
+  max-width: 180px;
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+.login-container h2 {
+  color: #a0ff00;
+  margin-bottom: 30px;
+}
+
+#login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+#login-form input {
+  padding: 12px;
+  border: 2px solid #3d2a5e;
+  border-radius: 8px;
+  font-size: 1em;
+  background: #2d1b4e;
+  color: #ffffff;
+}
+
+#login-form input:focus {
+  outline: none;
+  border-color: #a0ff00;
+}
+
+.error-message {
+  color: #ff0055;
+  font-size: 0.9em;
+  margin-top: 10px;
+}
+
+.user-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 15px;
+  background: #2d1b4e;
+  border-radius: 10px;
+  border: 1px solid #3d2a5e;
+}
+
+.user-name {
+  color: #a0ff00;
+  font-weight: 600;
+}
+
+.logout-btn {
+  background: transparent;
+  border: 1px solid #ff0055;
+  color: #ff0055;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.9em;
+}
+
+.logout-btn:hover {
+  background: #ff0055;
+  color: #ffffff;
+}
+
+.progreso-info {
+  background: #2d1b4e;
+  border: 1px solid #3d2a5e;
+  border-left: 4px solid #a0ff00;
+  padding: 15px;
+  border-radius: 10px;
+  margin: 15px 0;
+  color: #ffffff;
+  font-size: 1.1em;
+  text-align: center;
+}

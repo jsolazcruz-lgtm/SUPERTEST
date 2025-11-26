@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SuperTest - App de Preguntas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="LOGO SUPERTEST.png" alt="SuperTest Logo" class="logo">
+      <div class="theme-selector">
+        <label for="tema-select">Tema:</label>
+        <select id="tema-select">
+          <option value="Todos">Todos los temas</option>
+        </select>
+        <button id="start-test-btn" class="btn btn-primary">Iniciar Test</button>
+      </div>
+      <div class="stats">
+        <span>Pregunta <span id="current-question">0</span> de <span id="total-questions">0</span></span>
+        <span>Puntuación: <span id="score">0</span></span>
+      </div>
+    </header>
+
+    <main id="quiz-container">
+      <div id="question-card" class="question-card">
+        <h2 id="question-text">Cargando preguntas...</h2>
+        <div id="options" class="options"></div>
+        <div id="explanation" class="explanation hidden"></div>
+        <div class="buttons">
+          <button id="next-btn" class="btn btn-primary hidden">Siguiente Pregunta</button>
+        </div>
+      </div>
+
+      <div id="results" class="results hidden">
+        <h2>🎉 ¡Test Completado!</h2>
+        <p class="final-score">Tu puntuación: <span id="final-score">0</span> de <span id="final-total">0</span></p>
+        <p class="percentage">Porcentaje: <span id="percentage">0</span>%</p>
+        <button id="restart-btn" class="btn btn-primary">Reiniciar Test</button>
+      </div>
+    </main>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
